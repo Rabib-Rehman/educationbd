@@ -3,31 +3,32 @@ import Link from "next/link";
 import { siteConfig } from "@/lib/site";
 
 type LogoProps = {
-  /** Width and height of the round logo, in pixels. */
+  /** Width and height of the logo, in pixels. */
   size?: number;
   /** Show the site name next to the logo. */
   showName?: boolean;
 };
 
-/** The EducationBd logo. Links to the home page. */
+/** The Education Bangladesh logo. Links to the home page and reloads it. */
 export function Logo({ size = 40, showName = true }: LogoProps) {
   return (
     <Link
       href="/"
-      className="inline-flex min-h-11 items-center gap-3 rounded-control"
+      className="group inline-flex min-h-11 items-center gap-3 rounded-control"
       aria-label={showName ? undefined : `${siteConfig.name} home`}
     >
       <Image
-        src="/brand-logo.png"
-        // The name next to the logo already says it, so the image stays silent.
+        src="/brand-logo-transparent.png"
         alt={showName ? "" : `${siteConfig.name} logo`}
         width={size}
         height={size}
         sizes={`${size}px`}
-        className="shrink-0 rounded-full border-2 border-white shadow-card"
+        className="shrink-0 object-contain"
       />
       {showName ? (
-        <span className="text-lg font-bold text-ink">{siteConfig.name}</span>
+        <span className="text-lg font-semibold text-navy-900">
+          {siteConfig.name}
+        </span>
       ) : null}
     </Link>
   );

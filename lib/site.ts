@@ -4,6 +4,6 @@
  * here. It will be stored in the database in a later phase.
  */
 export const siteConfig = {
-  name: "EducationBd",
+  name: "Education Bangladesh",
   description: "University admission preparation for students in Bangladesh.",
 } as const;

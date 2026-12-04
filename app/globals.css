@@ -144,15 +144,18 @@
     font-size: var(--text-3xl);
     line-height: var(--text-3xl--line-height);
   }
+
   h2 {
     font-size: var(--text-2xl);
     line-height: var(--text-2xl--line-height);
   }
+
   h3 {
     font-size: var(--text-xl);
     line-height: var(--text-xl--line-height);
     font-weight: 600;
   }
+
   h4 {
     font-size: var(--text-lg);
     line-height: var(--text-lg--line-height);
@@ -164,10 +167,12 @@
       font-size: var(--text-4xl);
       line-height: var(--text-4xl--line-height);
     }
+
     h2 {
       font-size: var(--text-3xl);
       line-height: var(--text-3xl--line-height);
     }
+
     h3 {
       font-size: var(--text-2xl);
       line-height: var(--text-2xl--line-height);
@@ -204,6 +209,7 @@
 
   /* Respect people who turn off animations in their device settings. */
   @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {

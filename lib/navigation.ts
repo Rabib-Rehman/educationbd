@@ -6,20 +6,20 @@ export type NavLink = {
 };
 
 export const trialLink: NavLink = {
-  id: "trial",
-  label: "Trial",
+  id: "free",
+  label: "Free Playlists",
   href: null,
 };
 
 export const youtubeLink: NavLink = {
   id: "youtube",
   label: "YouTube",
-  href: null,
+  href: "https://www.youtube.com/@EducationBangladesh-EBD",
 };
 
 export const loginLink: NavLink = {
-  id: "student-login",
-  label: "Student Login",
+  id: "join",
+  label: "Join",
   href: null,
 };
 

@@ -83,7 +83,7 @@ function ProgrammeList({ onSelect }: { onSelect: () => void }) {
   if (programmeLinks.length === 0) {
     return (
       <p className="px-3 py-2 text-sm text-muted">
-        Programmes are coming soon.
+        Courses are coming soon.
       </p>
     );
   }
@@ -155,7 +155,7 @@ function ProgrammesDropdown({
         onClick={() => setOpen((value) => !value)}
         className={cn(linkStyles, "cursor-pointer", !floating && "w-full justify-between")}
       >
-        Our Programmes
+        Our Courses
         <svg
           aria-hidden="true"
           viewBox="0 0 20 20"

@@ -1,5 +1,6 @@
 
 import { MainNavbar } from "@/components/layout/main-navbar";
+import { SiteFooter } from "@/components/layout/site-footer";
 
 export default function Home() {
   return (
@@ -31,6 +32,7 @@ export default function Home() {
           </div>
         </section>
       </main>
+      <SiteFooter />
     </>
   );
 }

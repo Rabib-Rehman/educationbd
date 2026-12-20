@@ -5,7 +5,7 @@ import { Container } from "@/components/ui/container";
 /** Shown when a page does not exist. */
 export default function NotFound() {
   return (
-    <main className="flex flex-1 items-center py-16">
+    <div className="flex flex-1 items-center py-16">
       <Container className="max-w-xl">
         <Card className="text-center">
           <h1 className="text-2xl md:text-3xl">Page not found</h1>
@@ -17,6 +17,6 @@ export default function NotFound() {
           </div>
         </Card>
       </Container>
-    </main>
+    </div>
   );
 }

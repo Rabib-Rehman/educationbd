@@ -23,7 +23,7 @@ export default function ErrorPage({
   }, [error]);
 
   return (
-    <main className="flex flex-1 items-center py-16">
+    <div className="flex flex-1 items-center py-16">
       <Container className="max-w-xl">
         <Card className="text-center">
           <h1 className="text-2xl md:text-3xl">Something went wrong</h1>
@@ -36,6 +36,6 @@ export default function ErrorPage({
           </div>
         </Card>
       </Container>
-    </main>
+    </div>
   );
 }

@@ -47,3 +47,22 @@ export function Textarea({
     />
   );
 }
+
+export function Select({
+  invalid,
+  className,
+  ...props
+}: ComponentPropsWithoutRef<"select"> & FieldControlProps) {
+  return (
+    <select
+      aria-invalid={invalid || undefined}
+      className={cn(
+        fieldStyles,
+        "min-h-11",
+        invalid && "border-danger-600",
+        className,
+      )}
+      {...props}
+    />
+  );
+}

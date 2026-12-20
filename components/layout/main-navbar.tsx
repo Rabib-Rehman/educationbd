@@ -2,15 +2,16 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { buttonStyles } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import {
+  enrollLink,
   joinLink,
-  loginLink,
   menuLinks,
   programmeLinks,
-  trialLink,
+  freePlaylistsLink,
   youtubeLink,
   type NavLink,
 } from "@/lib/navigation";
@@ -42,6 +43,8 @@ function NavItemLink({
   onSelect?: () => void;
   showBadge?: boolean;
 }) {
+  const pathname = usePathname();
+
   if (!link.href) {
     return (
       <a
@@ -73,7 +76,12 @@ function NavItemLink({
   }
 
   return (
-    <Link href={link.href} className={className} onClick={onSelect}>
+    <Link
+      href={link.href}
+      className={className}
+      onClick={onSelect}
+      aria-current={pathname === link.href ? "page" : undefined}
+    >
       {link.label}
     </Link>
   );
@@ -292,7 +300,7 @@ export function MainNavbar() {
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-1 whitespace-nowrap">
             <li>
-              <NavItemLink link={trialLink} className={linkStyles} showBadge={false} />
+              <NavItemLink link={freePlaylistsLink} className={linkStyles} showBadge={false} />
             </li>
             <li>
               <ProgrammesDropdown id="programmes-desktop" floating />
@@ -301,11 +309,11 @@ export function MainNavbar() {
               <NavItemLink link={youtubeLink} className={linkStyles} showBadge={false} />
             </li>
             <li>
-              <NavItemLink link={loginLink} className={linkStyles} showBadge={false} />
+              <NavItemLink link={joinLink} className={linkStyles} showBadge={false} />
             </li>
             <li className="ml-2">
               <NavItemLink
-                link={joinLink}
+                link={enrollLink}
                 className={buttonStyles({ variant: "accent" })}
                 showBadge={false}
               />
@@ -337,7 +345,7 @@ export function MainNavbar() {
           <nav aria-label="Main mobile" className="mb-3 border-b border-line pb-3 lg:hidden">
             <ul className="space-y-1">
               <li>
-                <NavItemLink link={trialLink} className={rowStyles} onSelect={closeMenu} />
+                <NavItemLink link={freePlaylistsLink} className={rowStyles} onSelect={closeMenu} />
               </li>
               <li>
                 {/* key resets the list to closed each time the menu closes. */}
@@ -351,11 +359,11 @@ export function MainNavbar() {
                 <NavItemLink link={youtubeLink} className={rowStyles} onSelect={closeMenu} />
               </li>
               <li>
-                <NavItemLink link={loginLink} className={rowStyles} onSelect={closeMenu} />
+                <NavItemLink link={joinLink} className={rowStyles} onSelect={closeMenu} />
               </li>
               <li className="pt-2">
                 <NavItemLink
-                  link={joinLink}
+                  link={enrollLink}
                   className={buttonStyles({ variant: "accent", fullWidth: true })}
                   onSelect={closeMenu}
                   showBadge={false}

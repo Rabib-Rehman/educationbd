@@ -21,14 +21,30 @@ Environment variables: copy `.env.example` to `.env.local` and fill in the value
 
 ```
 app/               Pages and layouts. Each folder is one web address.
+  courses/         Course list (with category filter) and course detail pages
+  free-playlists/  teachers/  staff/  about/  gallery/  contact/  enroll/
+  account/         Student account placeholder (no sign-in yet)
+  privacy/  terms/ Placeholder legal pages (replace before launch)
   design-system/   Preview of colors, text, buttons and forms (hidden in production)
 components/
-  ui/              Small reusable parts: Button, Input, Field, Card, Container, Logo
-  layout/          Larger parts of the page frame: SiteHeader
-lib/               Shared helpers: fonts, utilities, site facts
-assets/fonts/      Font files stored in the project (no Google download needed)
+  ui/              Small reusable parts: Button, Input, Select, Card, Badge, Section, PageHero
+  cards/           CourseCard, TeacherCard, PlaylistCard
+  forms/           Enrollment and contact forms (hand off to WhatsApp, no backend)
+  home/            Homepage sections
+  layout/          MainNavbar and SiteFooter (both rendered by app/layout.tsx)
+lib/
+  site.ts          Name, contacts, social links, site address
+  data/            courses.ts, teachers.ts, content.ts: edit these to change content
+  navigation.ts    Navbar and footer links
+assets/fonts/      Font files stored in the project
 public/            Files served as they are: logo, favicon
 ```
+
+## Editing content
+
+All text that is likely to change lives in `lib/site.ts` and `lib/data/*`.
+Sample content is marked with a notice on the page. Course prices are `null`
+(shown as "Fee to be announced") until real fees are set.
 
 ## Design system
 

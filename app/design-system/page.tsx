@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SiteHeader } from "@/components/layout/site-header";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
@@ -29,15 +28,6 @@ const brandColors = [
   { name: "orange-600", hex: "#C4452A", swatch: "bg-orange-600" },
   { name: "orange-700", hex: "#A93A22", swatch: "bg-orange-700" },
   { name: "orange-100", hex: "#FCE9E3", swatch: "bg-orange-100" },
-];
-
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/courses", label: "All Courses" },
-  { href: "/free-courses", label: "Free Courses" },
-  { href: "/paid-courses", label: "Paid Courses" },
-  { href: "/about", label: "About Us" },
-  { href: "/contact", label: "Contact" },
 ];
 
 function Section({
@@ -69,20 +59,7 @@ export default function DesignSystemPage() {
 
   return (
     <>
-      <SiteHeader
-        links={navLinks}
-        currentPath="/"
-        actions={
-          <>
-            <ButtonLink href="/login" variant="ghost">
-              Login
-            </ButtonLink>
-            <ButtonLink href="/register">Register</ButtonLink>
-          </>
-        }
-      />
-
-      <main className="flex-1">
+      <div className="flex-1">
         <Container className="divide-y divide-line">
           <div className="space-y-2 py-10 md:py-12">
             <h1>Design system</h1>
@@ -233,14 +210,14 @@ export default function DesignSystemPage() {
 
           <Section
             title="Navigation"
-            note="The bar at the top of this page is the navigation. On phones and tablets, links open from the Menu button."
+            note="The bar at the top of this page is the live navigation. On phones and tablets, links open from the menu button."
           >
             <p className="text-muted">
-              Desktop: links in a row. Mobile: one Menu button.
+              Desktop: links in a row. Mobile: a side menu.
             </p>
           </Section>
         </Container>
-      </main>
+      </div>
     </>
   );
 }

@@ -7,7 +7,7 @@ import { PageHero, Section } from "@/components/ui/section";
 
 export const metadata: Metadata = {
   title: "Your account",
-  description: "Student accounts are coming soon to Education Bangladesh.",
+  description: "Sign in or create your Education Bangladesh student account.",
 };
 
 const planned: { title: string; text: string; icon: IconName }[] = [
@@ -22,15 +22,15 @@ export default function AccountPage() {
     <>
       <PageHero
         eyebrow="Student account"
-        title="Your student account is coming soon"
-        description="Sign-in is not available yet. You can still enroll and learn for free today."
+        title="Your student account"
+        description="Sign in, or create a free student account. More account features are on the way."
         breadcrumb={[{ label: "Your account" }]}
       >
-        <ButtonLink href="/enroll" variant="accent" size="lg">
-          Enroll now
+        <ButtonLink href="/register" variant="accent" size="lg">
+          Create account
         </ButtonLink>
-        <ButtonLink href="/free-playlists" variant="secondary" size="lg">
-          Free playlists
+        <ButtonLink href="/login" variant="secondary" size="lg">
+          Sign in
         </ButtonLink>
       </PageHero>
       <Section>

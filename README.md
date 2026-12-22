@@ -23,7 +23,10 @@ Environment variables: copy `.env.example` to `.env.local` and fill in the value
 app/               Pages and layouts. Each folder is one web address.
   courses/         Course list (with category filter) and course detail pages
   free-playlists/  teachers/  staff/  about/  gallery/  contact/  enroll/
-  account/         Student account placeholder (no sign-in yet)
+  account/         Sign in / create account entry page
+  login/ register/ forgot-password/ update-password/  Authentication pages
+  auth/            Email link handler and its error page
+  dashboard/       Role-protected areas (placeholders for now)
   privacy/  terms/ Placeholder legal pages (replace before launch)
   design-system/   Preview of colors, text, buttons and forms (hidden in production)
 components/
@@ -39,6 +42,13 @@ lib/
 assets/fonts/      Font files stored in the project
 public/            Files served as they are: logo, favicon
 ```
+
+## Accounts and roles
+
+Sign-in uses Supabase. Setup steps, the Owner Admin bootstrap and test steps are in `docs/authentication.md`.
+
+- Role logic lives in `lib/auth/`. Call `requireRole()` in every protected page, Server Action and Route Handler.
+- Never read a role from user metadata or from the browser.
 
 ## Editing content
 

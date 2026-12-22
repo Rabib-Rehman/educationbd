@@ -34,7 +34,15 @@ export async function updateSession(request: NextRequest) {
     },
   })
 
-  await supabase.auth.getClaims()
+  const { data } = await supabase.auth.getClaims()
+
+  // Early redirect for visitors. Roles are checked again inside each page.
+  const { pathname } = request.nextUrl
+  if (!data?.claims && (pathname === '/dashboard' || pathname.startsWith('/dashboard/'))) {
+    const redirect = NextResponse.redirect(new URL('/login', request.url))
+    supabaseResponse.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie))
+    return redirect
+  }
 
   return supabaseResponse
 }

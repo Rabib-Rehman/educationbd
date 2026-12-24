@@ -39,6 +39,9 @@ function dbFailure(error: DbError): ActionState {
       fieldErrors: { slug: "Another course already uses this address. Choose a different one." },
     };
   }
+  if (error.code === "23503") {
+    return { error: "This has enrollment or payment records. Archive the course instead of deleting it." };
+  }
   console.error("Course change failed:", error.code, error.message);
   if (error.code === "42501") {
     return { error: "The database refused this change. Check your manage_courses permission." };

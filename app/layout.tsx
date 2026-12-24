@@ -1,4 +1,6 @@
+
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import "./globals.css";
 import { MainNavbar } from "@/components/layout/main-navbar";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -51,7 +53,9 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <MainNavbar />
+        <Suspense fallback={<div className="min-h-16" />}>
+          <MainNavbar />
+        </Suspense>
         <main id="main" className="flex flex-1 flex-col">
           {children}
         </main>

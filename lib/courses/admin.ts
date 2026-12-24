@@ -30,6 +30,8 @@ export type AdminLesson = {
   description: string;
   content_type: ContentType;
   content_url: string | null;
+  pdf_url: string | null;
+  class_notes_url: string | null;
   content_text: string | null;
   is_preview: boolean;
   position: number;
@@ -83,7 +85,7 @@ export async function getCourseForEdit(id: string) {
     supabase
       .from("course_modules")
       .select(
-        "id, title, description, position, course_lessons(id, title, description, content_type, content_url, content_text, is_preview, position)",
+        "id, title, description, position, course_lessons(id, title, description, content_type, content_url, pdf_url, class_notes_url, content_text, is_preview, position)",
       )
       .eq("course_id", id)
       .order("position"),

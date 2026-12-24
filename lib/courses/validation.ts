@@ -118,14 +118,16 @@ export type LessonInput = {
   title: string;
   description: string;
   content_type: ContentType;
-  content_url: string | null;
+  content_url: string;
+  pdf_url: string | null;
+  class_notes_url: string | null;
   content_text: string | null;
   is_preview: boolean;
 };
 
 const youtubeHosts = ["youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"];
 
-/** A full http(s) address with no embedded password, or null. */
+/** A full http(s) address with no embedded password. */
 function webAddress(value: string): URL | null {
   try {
     const url = new URL(value);
@@ -136,40 +138,56 @@ function webAddress(value: string): URL | null {
   }
 }
 
+function optionalWebAddress(
+  form: FormData,
+  field: string,
+  errors: FieldErrors,
+): string | null {
+  const value = formText(form, field);
+  if (!value) return null;
+
+  const url = webAddress(value);
+  if (!url) {
+    errors[field] = "Enter a valid http:// or https:// address, or leave it blank.";
+    return null;
+  }
+
+  const normalized = url.href;
+  limit(errors, field, normalized, 2000);
+  return normalized;
+}
+
 export function parseLesson(form: FormData): Parsed<LessonInput> {
   const errors: FieldErrors = {};
   const title = formText(form, "title");
   const description = formText(form, "description");
-  const type = contentTypes.find((item) => item.id === formText(form, "content_type"))?.id;
-  let content_url: string | null = null;
-  let content_text: string | null = null;
+  const youtube = webAddress(formText(form, "content_url"));
+  const pdf_url = optionalWebAddress(form, "pdf_url", errors);
+  const class_notes_url = optionalWebAddress(form, "class_notes_url", errors);
+  const content_text = formText(form, "content_text") || null;
 
   if (!title) errors.title = "Enter a lesson title.";
   else limit(errors, "title", title, 150);
+
   limit(errors, "description", description, 1000);
 
-  if (!type) {
-    errors.content_type = "Choose a lesson type.";
-  } else if (type === "note") {
-    content_text = formText(form, "content_text");
-    if (!content_text) errors.content_text = "Write the note.";
-    else limit(errors, "content_text", content_text, 20000);
+  if (!youtube) {
+    errors.content_url = "A valid YouTube video address is required.";
+  } else if (!youtubeHosts.includes(youtube.hostname.toLowerCase())) {
+    errors.content_url = "Enter a youtube.com or youtu.be address.";
   } else {
-    const url = webAddress(formText(form, "content_url"));
-    if (!url) errors.content_url = "Enter a full address starting with https://";
-    else if (type === "youtube" && !youtubeHosts.includes(url.hostname)) {
-      errors.content_url = "Enter a youtube.com or youtu.be address.";
-    } else {
-      content_url = url.href;
-      limit(errors, "content_url", content_url, 2000);
-    }
+    limit(errors, "content_url", youtube.href, 2000);
   }
+
+  if (content_text) limit(errors, "content_text", content_text, 20000);
 
   return result(errors, {
     title,
     description,
-    content_type: type as ContentType,
-    content_url,
+    content_type: "youtube",
+    content_url: youtube?.href ?? "",
+    pdf_url,
+    class_notes_url,
     content_text,
     is_preview: form.get("is_preview") === "on",
   });

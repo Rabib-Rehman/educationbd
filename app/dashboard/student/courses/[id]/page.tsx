@@ -12,10 +12,9 @@ import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "My course", robots: { index: false } };
 
-type Lesson = { id: string; title: string; description: string | null; type: string; url: string | null; text: string | null; done: boolean };
+type Lesson = { id: string; title: string; description: string | null; type: string; url: string | null; pdfUrl: string | null; classNotesUrl: string | null; text: string | null; done: boolean };
 type Content = { title: string; modules: { id: string; title: string; lessons: Lesson[] }[] };
 
-const linkText: Record<string, string> = { youtube: "Watch video", pdf: "Open PDF", link: "Open resource" };
 
 async function Course({ params }: { params: Promise<{ id: string }> }) {
   await requireRole("student");
@@ -37,12 +36,22 @@ async function Course({ params }: { params: Promise<{ id: string }> }) {
             <Card key={lesson.id} className="space-y-2">
               <h3 className="font-semibold">{lesson.title}</h3>
               {lesson.description ? <p className="text-muted">{lesson.description}</p> : null}
-              {lesson.text ? <p className="whitespace-pre-line break-words">{lesson.text}</p> : null}
               {lesson.url && /^https?:\/\//i.test(lesson.url) ? (
                 <a className="block font-semibold underline" href={lesson.url} target="_blank" rel="noopener noreferrer">
-                  {linkText[lesson.type] ?? "Open"}
+                  Watch YouTube class
                 </a>
               ) : null}
+              {lesson.pdfUrl && /^https?:\/\//i.test(lesson.pdfUrl) ? (
+                <a className="block font-semibold underline" href={lesson.pdfUrl} target="_blank" rel="noopener noreferrer">
+                  Open PDF
+                </a>
+              ) : null}
+              {lesson.classNotesUrl && /^https?:\/\//i.test(lesson.classNotesUrl) ? (
+                <a className="block font-semibold underline" href={lesson.classNotesUrl} target="_blank" rel="noopener noreferrer">
+                  Open class notes
+                </a>
+              ) : null}
+              {lesson.text ? <div className="whitespace-pre-line break-words">{lesson.text}</div> : null}
               <ActionForm action={setProgress} quiet>
                 <input type="hidden" name="lesson" value={lesson.id} />
                 <input type="hidden" name="done" value={String(!lesson.done)} />

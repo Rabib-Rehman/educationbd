@@ -6,7 +6,6 @@ import { Button, buttonStyles } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Field } from "@/components/ui/field";
 import { Input, Select, Textarea } from "@/components/ui/input";
-import { courses } from "@/lib/data/courses";
 import { contact, whatsappHref } from "@/lib/site";
 
 type Errors = Partial<Record<"name" | "phone" | "course", string>>;
@@ -17,7 +16,7 @@ const phonePattern = /^(?:\+?88)?01[3-9]\d{8}$/;
  * Enrollment request. There is no backend: after the checks pass, the
  * visitor sends the prepared message to our WhatsApp number.
  */
-export function EnrollForm() {
+export function EnrollForm({ courses }: { courses: { slug: string; title: string }[] }) {
   const params = useSearchParams();
   const requested = params.get("course") ?? "";
   const initialCourse = courses.some((course) => course.slug === requested) ? requested : "";
@@ -32,14 +31,16 @@ export function EnrollForm() {
     const phone = String(data.get("phone") ?? "").replace(/[\s-]/g, "");
     const slug = String(data.get("course") ?? "");
     const note = String(data.get("note") ?? "").trim();
-    const course = courses.find((item) => item.slug === slug);
+    // With no course list, the visitor types the course name instead.
+    const courseTitle =
+      courses.length > 0 ? courses.find((item) => item.slug === slug)?.title : slug.trim();
 
     const next: Errors = {};
     if (name.length < 2) next.name = "Enter your full name.";
     if (!phonePattern.test(phone)) next.phone = "Enter a valid Bangladesh mobile number, like 01XXXXXXXXX.";
-    if (!course) next.course = "Choose a course.";
+    if (!courseTitle) next.course = courses.length > 0 ? "Choose a course." : "Enter the course name.";
     setErrors(next);
-    if (Object.keys(next).length > 0 || !course) {
+    if (Object.keys(next).length > 0 || !courseTitle) {
       setMessage(null);
       return;
     }
@@ -49,7 +50,7 @@ export function EnrollForm() {
         "Hello Education Bangladesh, I want to enroll.",
         `Name: ${name}`,
         `Phone: ${phone}`,
-        `Course: ${course.title}`,
+        `Course: ${courseTitle}`,
         note ? `Note: ${note}` : "",
       ]
         .filter(Boolean)
@@ -108,19 +109,29 @@ export function EnrollForm() {
           />
         </Field>
         <Field label="Course" htmlFor="enroll-course" error={errors.course}>
-          <Select
-            id="enroll-course"
-            name="course"
-            defaultValue={initialCourse}
-            invalid={!!errors.course}
-          >
-            <option value="">Select a course</option>
-            {courses.map((course) => (
-              <option key={course.slug} value={course.slug}>
-                {course.title}
-              </option>
-            ))}
-          </Select>
+          {courses.length > 0 ? (
+            <Select
+              id="enroll-course"
+              name="course"
+              defaultValue={initialCourse}
+              invalid={!!errors.course}
+            >
+              <option value="">Select a course</option>
+              {courses.map((course) => (
+                <option key={course.slug} value={course.slug}>
+                  {course.title}
+                </option>
+              ))}
+            </Select>
+          ) : (
+            <Input
+              id="enroll-course"
+              name="course"
+              maxLength={150}
+              placeholder="Which course do you want?"
+              invalid={!!errors.course}
+            />
+          )}
         </Field>
         <Field label="Note (optional)" htmlFor="enroll-note">
           <Textarea id="enroll-note" name="note" placeholder="Class, batch or any question" />

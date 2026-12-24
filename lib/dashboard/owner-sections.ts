@@ -4,7 +4,7 @@ export const ownerSections: { label: string; href: string | null }[] = [
   { label: "Students", href: "/dashboard/owner/students" },
   { label: "Teachers", href: null },
   { label: "Co-admins", href: null },
-  { label: "Courses", href: null },
+  { label: "Courses", href: "/dashboard/owner/courses" },
   { label: "Enrollments", href: null },
   { label: "Payments", href: null },
   { label: "Announcements", href: null },

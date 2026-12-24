@@ -5,6 +5,7 @@ import "./globals.css";
 import { MainNavbar } from "@/components/layout/main-navbar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { fontBangla, fontEnglish } from "@/lib/fonts";
+import { getPublishedCourses } from "@/lib/courses/public";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -36,6 +37,16 @@ export const viewport: Viewport = {
   themeColor: "#27254c",
 };
 
+async function NavbarWithCourses() {
+  const courseLinks = ((await getPublishedCourses()) ?? []).map((course) => ({
+    id: course.slug,
+    label: course.title,
+    href: `/courses/${course.slug}`,
+  }));
+
+  return <MainNavbar courseLinks={courseLinks} />;
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -53,8 +64,8 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <Suspense fallback={<div className="min-h-16" />}>
-          <MainNavbar />
+        <Suspense fallback={<div aria-hidden="true" className="min-h-18" />}>
+          <NavbarWithCourses />
         </Suspense>
         <main id="main" className="flex flex-1 flex-col">
           {children}

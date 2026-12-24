@@ -2,19 +2,23 @@ import Link from "next/link";
 import { CourseGrid } from "@/components/cards/course-card";
 import { PlaylistCard } from "@/components/cards/playlist-card";
 import { TeacherCard } from "@/components/cards/teacher-card";
+import { CourseNotice } from "@/components/courses/course-notice";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink, buttonStyles } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icons";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { faqs, playlists, whyUs } from "@/lib/data/content";
-import { categories, courses } from "@/lib/data/courses";
+import { getPublishedCourses } from "@/lib/courses/public";
+import { categories } from "@/lib/data/courses";
 import { teachers } from "@/lib/data/teachers";
 import { contact, whatsappHref, youtubeChannelUrl } from "@/lib/site";
 
-export function Hero() {
+export async function Hero() {
+  const courses = (await getPublishedCourses()) ?? [];
   const stats = [
-    { value: courses.length, label: "Courses" },
+    // Never advertise "0 courses".
+    ...(courses.length > 0 ? [{ value: courses.length, label: "Courses" }] : []),
     { value: teachers.length, label: "Teachers" },
     { value: playlists.length, label: "Free playlists" },
   ];
@@ -92,7 +96,9 @@ export function Hero() {
   );
 }
 
-export function Programs() {
+export async function Programs() {
+  const courses = (await getPublishedCourses()) ?? [];
+
   return (
     <Section tone="surface">
       <SectionHeading
@@ -115,7 +121,7 @@ export function Programs() {
                 <h3 className="mt-4">{category.label}</h3>
                 <p className="mt-2 text-muted">{category.description}</p>
                 <span className="mt-auto inline-flex items-center gap-2 pt-5 font-semibold text-accent">
-                  {count} {count === 1 ? "course" : "courses"}
+                  {count === 0 ? "View courses" : `${count} ${count === 1 ? "course" : "courses"}`}
                   <Icon
                     name="arrow"
                     className="size-4 transition-transform group-hover:translate-x-1"
@@ -130,20 +136,27 @@ export function Programs() {
   );
 }
 
-export function FeaturedCourses() {
-  const featured = courses.filter((course) => course.featured);
+export async function FeaturedCourses() {
+  const courses = await getPublishedCourses();
+  const chosen = courses?.filter((course) => course.featured) ?? [];
+  // If none is marked as featured, show the first three.
+  const featured = chosen.length > 0 ? chosen : (courses?.slice(0, 3) ?? []);
   return (
     <Section>
       <SectionHeading
         eyebrow="Featured courses"
-        title="Start with our most popular courses"
+        title="Start with our featured courses"
         action={
           <Link href="/courses" className={buttonStyles({ variant: "secondary" })}>
             View all courses
           </Link>
         }
       />
-      <CourseGrid courses={featured} />
+      {featured.length > 0 ? (
+        <CourseGrid courses={featured} />
+      ) : (
+        <CourseNotice failed={courses === null} />
+      )}
     </Section>
   );
 }

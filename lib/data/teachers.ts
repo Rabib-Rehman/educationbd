@@ -38,3 +38,9 @@ export const teachers: Teacher[] = [
 export function getTeacher(id: string): Teacher | undefined {
   return teachers.find((teacher) => teacher.id === id);
 }
+
+/** Finds the website profile for a teacher account, matched by full name. */
+export function findTeacherByName(name: string): Teacher | undefined {
+  const key = (value: string) => value.trim().replace(/\s+/g, " ").toLowerCase();
+  return teachers.find((teacher) => key(teacher.name) === key(name));
+}

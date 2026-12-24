@@ -4,6 +4,7 @@ import { EnrollForm } from "@/components/forms/enroll-form";
 import { Card } from "@/components/ui/card";
 import { Icon } from "@/components/ui/icons";
 import { PageHero, Section } from "@/components/ui/section";
+import { getPublishedCourses } from "@/lib/courses/public";
 
 export const metadata: Metadata = {
   title: "Enroll",
@@ -16,7 +17,9 @@ const steps = [
   "Our team replies with the fee and payment steps.",
 ];
 
-export default function EnrollPage() {
+export default async function EnrollPage() {
+  const courses = ((await getPublishedCourses()) ?? []).map(({ slug, title }) => ({ slug, title }));
+
   return (
     <>
       <PageHero
@@ -28,7 +31,7 @@ export default function EnrollPage() {
       <Section>
         <div className="grid gap-8 lg:grid-cols-[1fr_22rem] lg:items-start">
           <Suspense fallback={<Card>Loading form…</Card>}>
-            <EnrollForm />
+            <EnrollForm courses={courses} />
           </Suspense>
           <aside aria-label="How enrollment works">
             <Card className="space-y-4">

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { courses } from "@/lib/data/courses";
+import { getPublishedCourses } from "@/lib/courses/public";
 import { siteConfig } from "@/lib/site";
 
 const staticRoutes = [
@@ -17,7 +17,8 @@ const staticRoutes = [
   "/terms",
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const courses = (await getPublishedCourses()) ?? [];
   const paths = [...staticRoutes, ...courses.map((course) => `/courses/${course.slug}`)];
   return paths.map((path) => ({ url: `${siteConfig.url}${path}` }));
 }

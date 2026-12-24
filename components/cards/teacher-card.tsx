@@ -15,7 +15,8 @@ export function TeacherCard({
   teacher,
   showPhone = false,
 }: {
-  teacher: Teacher;
+  /** Only the name is required: a new teacher may have no full profile yet. */
+  teacher: Pick<Teacher, "name"> & Partial<Teacher>;
   showPhone?: boolean;
 }) {
   return (
@@ -27,11 +28,13 @@ export function TeacherCard({
         {initials(teacher.name)}
       </div>
       <h3 className="mt-4">{teacher.name}</h3>
-      <Badge tone="accent" className="mt-2">
-        {teacher.subject}
-      </Badge>
-      <p className="mt-3 text-sm text-muted">{teacher.bio}</p>
-      {showPhone ? (
+      {teacher.subject ? (
+        <Badge tone="accent" className="mt-2">
+          {teacher.subject}
+        </Badge>
+      ) : null}
+      {teacher.bio ? <p className="mt-3 text-sm text-muted">{teacher.bio}</p> : null}
+      {showPhone && teacher.phone ? (
         <a
           href={telHref(teacher.phone)}
           className="mt-auto inline-flex min-h-11 items-center pt-3 text-sm font-semibold text-brand underline-offset-4 hover:underline"

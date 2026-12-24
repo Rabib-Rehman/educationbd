@@ -10,7 +10,7 @@ import {
   enrollLink,
   joinLink,
   menuLinks,
-  programmeLinks,
+  allCoursesLink,
   freePlaylistsLink,
   youtubeLink,
   type NavLink,
@@ -87,14 +87,14 @@ function NavItemLink({
   );
 }
 
-function ProgrammeList({ onSelect }: { onSelect: () => void }) {
-  if (programmeLinks.length === 0) {
-    return (
-      <p className="px-3 py-2 text-sm text-muted">
-        Courses are coming soon.
-      </p>
-    );
-  }
+function ProgrammeList({
+  courseLinks,
+  onSelect,
+}: {
+  courseLinks: NavLink[];
+  onSelect: () => void;
+}) {
+  const programmeLinks = [allCoursesLink, ...courseLinks];
 
   return (
     <ul>
@@ -110,10 +110,12 @@ function ProgrammeList({ onSelect }: { onSelect: () => void }) {
 /** "Our Programmes" button that opens a list under it. */
 function ProgrammesDropdown({
   id,
+  courseLinks,
   floating = false,
   onSelect,
 }: {
   id: string;
+  courseLinks: NavLink[];
   /** true: the list floats over the page. false: it pushes items down. */
   floating?: boolean;
   onSelect?: () => void;
@@ -185,6 +187,7 @@ function ProgrammesDropdown({
         )}
       >
         <ProgrammeList
+          courseLinks={courseLinks}
           onSelect={() => {
             setOpen(false);
             onSelect?.();
@@ -261,7 +264,7 @@ function BrandButton() {
  * Wide screens (1024px and up): links in a row, hamburger holds extra pages.
  * Phones and tablets: logo and hamburger, everything is inside the side menu.
  */
-export function MainNavbar() {
+export function MainNavbar({ courseLinks }: { courseLinks: NavLink[] }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -303,7 +306,7 @@ export function MainNavbar() {
               <NavItemLink link={freePlaylistsLink} className={linkStyles} showBadge={false} />
             </li>
             <li>
-              <ProgrammesDropdown id="programmes-desktop" floating />
+              <ProgrammesDropdown id="programmes-desktop" courseLinks={courseLinks} floating />
             </li>
             <li>
               <NavItemLink link={youtubeLink} className={linkStyles} showBadge={false} />
@@ -352,6 +355,7 @@ export function MainNavbar() {
                 <ProgrammesDropdown
                   key={String(menuOpen)}
                   id="programmes-mobile"
+                  courseLinks={courseLinks}
                   onSelect={closeMenu}
                 />
               </li>

@@ -1,4 +1,3 @@
-import { courses } from "@/lib/data/courses";
 import { youtubeChannelUrl } from "@/lib/site";
 
 export type NavLink = {
@@ -32,14 +31,12 @@ export const enrollLink: NavLink = {
   href: "/enroll",
 };
 
-export const programmeLinks: NavLink[] = [
-  { id: "all-courses", label: "All Courses", href: "/courses" },
-  ...courses.map((course) => ({
-    id: course.slug,
-    label: course.title,
-    href: `/courses/${course.slug}`,
-  })),
-];
+/** First entry of the "Our Courses" list. Published courses are added after it. */
+export const allCoursesLink: NavLink = {
+  id: "all-courses",
+  label: "All Courses",
+  href: "/courses",
+};
 
 export const menuLinks: NavLink[] = [
   { id: "teacher", label: "Teacher", href: "/teachers" },

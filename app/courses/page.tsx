@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CourseGrid } from "@/components/cards/course-card";
 import { CourseBrowser } from "@/components/courses/course-browser";
-import { PageHero, Section, SampleNotice } from "@/components/ui/section";
-import { courses } from "@/lib/data/courses";
+import { CourseNotice } from "@/components/courses/course-notice";
+import { PageHero, Section } from "@/components/ui/section";
+import { getPublishedCourses } from "@/lib/courses/public";
 
 export const metadata: Metadata = {
   title: "Courses",
@@ -11,7 +12,9 @@ export const metadata: Metadata = {
     "Browse Education Bangladesh courses for university admission, HSC support and crash revision.",
 };
 
-export default function CoursesPage() {
+export default async function CoursesPage() {
+  const courses = await getPublishedCourses();
+
   return (
     <>
       <PageHero
@@ -21,14 +24,13 @@ export default function CoursesPage() {
         breadcrumb={[{ label: "Courses" }]}
       />
       <Section>
-        <div className="mb-8">
-          <SampleNotice>
-            Course details are sample content. Real fees and schedules will be added soon.
-          </SampleNotice>
-        </div>
-        <Suspense fallback={<CourseGrid courses={courses} />}>
-          <CourseBrowser />
-        </Suspense>
+        {courses && courses.length > 0 ? (
+          <Suspense fallback={<CourseGrid courses={courses} />}>
+            <CourseBrowser courses={courses} />
+          </Suspense>
+        ) : (
+          <CourseNotice failed={courses === null} />
+        )}
       </Section>
     </>
   );

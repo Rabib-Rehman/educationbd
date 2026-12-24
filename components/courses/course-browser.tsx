@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { CourseGrid } from "@/components/cards/course-card";
-import { categories, courses } from "@/lib/data/courses";
+import { categories, type Course } from "@/lib/data/courses";
 import { cn } from "@/lib/utils";
 
 /** Category filter and course grid. The filter lives in the address, so it can be shared. */
-export function CourseBrowser() {
+export function CourseBrowser({ courses }: { courses: Course[] }) {
   const params = useSearchParams();
   const requested = params.get("category");
   const active = categories.find((category) => category.id === requested)?.id ?? "all";
@@ -46,7 +46,7 @@ export function CourseBrowser() {
       <p aria-live="polite" className="mb-5 mt-6 text-muted">
         Showing {visible.length} {visible.length === 1 ? "course" : "courses"}
       </p>
-      <CourseGrid courses={visible} />
+      {visible.length > 0 ? <CourseGrid courses={visible} /> : null}
     </div>
   );
 }

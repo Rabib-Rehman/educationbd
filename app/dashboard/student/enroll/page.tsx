@@ -30,8 +30,12 @@ async function PaymentForm({ searchParams }: Props) {
     ["nagad", "Nagad", process.env.PAYMENT_NAGAD_NUMBER],
   ].filter((item) => item[2]);
 
-  if (!courses.length || !numbers.length) {
-    return <Card>Online payment is not open yet. Please <Link className="underline" href="/contact">contact us</Link>.</Card>;
+  if (!courses.length) {
+    return <Card>No published paid courses are available. Please contact the administrator.</Card>;
+  }
+
+  if (!numbers.length) {
+    return <Card>Payment receiving numbers are missing from the server configuration. Please contact the administrator.</Card>;
   }
 
   return (
@@ -71,3 +75,5 @@ export default function EnrollAndPayPage({ searchParams }: Props) {
     </Container>
   );
 }
+
+

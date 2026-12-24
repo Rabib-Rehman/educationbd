@@ -45,7 +45,7 @@ export function CourseCard({ course }: { course: Course }) {
           <span className="sr-only"> {course.title}</span>
         </Link>
         <Link
-          href={`/enroll?course=${course.slug}`}
+          href={`/dashboard/student/enroll?course=${course.slug}`}
           className={buttonStyles({ variant: "ghost" })}
         >
           Enroll
@@ -67,3 +67,4 @@ export function CourseGrid({ courses }: { courses: Course[] }) {
     </ul>
   );
 }
+

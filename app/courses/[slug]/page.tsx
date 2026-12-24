@@ -76,7 +76,7 @@ async function CourseDetails({ params }: Props) {
         description={course.summary}
         breadcrumb={[{ label: "Courses", href: "/courses" }, { label: course.title }]}
       >
-        <ButtonLink href={`/enroll?course=${course.slug}`} variant="accent" size="lg">
+        <ButtonLink href={`/dashboard/student/enroll?course=${course.slug}`} variant="accent" size="lg">
           Enroll in this course
         </ButtonLink>
         <ButtonLink href="/contact" variant="secondary" size="lg">
@@ -154,14 +154,14 @@ async function CourseDetails({ params }: Props) {
                 ))}
               </dl>
               <ButtonLink
-                href={`/enroll?course=${course.slug}`}
+                href={`/dashboard/student/enroll?course=${course.slug}`}
                 variant="accent"
                 size="lg"
                 fullWidth
               >
                 Enroll now
               </ButtonLink>
-              <Badge className="w-full justify-center">Payment steps shared after you enroll</Badge>
+              <Badge className="w-full justify-center">Pay with bKash or Nagad after signing in</Badge>
             </Card>
           </aside>
         </div>

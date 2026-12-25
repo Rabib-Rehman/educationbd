@@ -7,11 +7,13 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { buttonStyles } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import {
-  enrollLink,
-  joinLink,
-  menuLinks,
   allCoursesLink,
+  dashboardLink,
+  menuLinks,
   freePlaylistsLink,
+  profileLink,
+  registerLink,
+  signInLink,
   youtubeLink,
   type NavLink,
 } from "@/lib/navigation";
@@ -87,117 +89,6 @@ function NavItemLink({
   );
 }
 
-function ProgrammeList({
-  courseLinks,
-  onSelect,
-}: {
-  courseLinks: NavLink[];
-  onSelect: () => void;
-}) {
-  const programmeLinks = [allCoursesLink, ...courseLinks];
-
-  return (
-    <ul>
-      {programmeLinks.map((link) => (
-        <li key={link.id}>
-          <NavItemLink link={link} className={rowStyles} onSelect={onSelect} />
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** "Our Programmes" button that opens a list under it. */
-function ProgrammesDropdown({
-  id,
-  courseLinks,
-  floating = false,
-  onSelect,
-}: {
-  id: string;
-  courseLinks: NavLink[];
-  /** true: the list floats over the page. false: it pushes items down. */
-  floating?: boolean;
-  onSelect?: () => void;
-}) {
-  const [open, setOpen] = useState(false);
-  const wrapper = useRef<HTMLDivElement>(null);
-  const button = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-
-    function handleOutside(event: PointerEvent) {
-      if (!wrapper.current?.contains(event.target as Node)) setOpen(false);
-    }
-
-    function handleKey(event: KeyboardEvent) {
-      if (event.key !== "Escape") return;
-      // Close only this list, not the side menu around it.
-      event.preventDefault();
-      setOpen(false);
-      button.current?.focus();
-    }
-
-    document.addEventListener("pointerdown", handleOutside);
-    document.addEventListener("keydown", handleKey);
-    return () => {
-      document.removeEventListener("pointerdown", handleOutside);
-      document.removeEventListener("keydown", handleKey);
-    };
-  }, [open]);
-
-  return (
-    <div
-      ref={wrapper}
-      className="relative"
-      // Close when the keyboard moves focus somewhere else.
-      onBlur={(event) => {
-        const next = event.relatedTarget as Node | null;
-        if (next && !event.currentTarget.contains(next)) setOpen(false);
-      }}
-    >
-      <button
-        ref={button}
-        type="button"
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={() => setOpen((value) => !value)}
-        className={cn(linkStyles, "cursor-pointer", !floating && "w-full justify-between")}
-      >
-        Our Courses
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 20 20"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          className={cn("size-4 transition-transform", open && "rotate-180")}
-        >
-          <path d="m5 7.5 5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </button>
-      <div
-        id={id}
-        hidden={!open}
-        className={cn(
-          floating
-            ? "absolute right-0 top-full z-50 mt-2 w-64 rounded-card border border-line bg-surface p-2 shadow-raised"
-            : "ml-3 border-l-2 border-line pl-1",
-        )}
-      >
-        <ProgrammeList
-          courseLinks={courseLinks}
-          onSelect={() => {
-            setOpen(false);
-            onSelect?.();
-          }}
-        />
-      </div>
-    </div>
-  );
-}
-
 function IconButton({
   label,
   onClick,
@@ -264,7 +155,7 @@ function BrandButton() {
  * Wide screens (1024px and up): links in a row, hamburger holds extra pages.
  * Phones and tablets: logo and hamburger, everything is inside the side menu.
  */
-export function MainNavbar({ courseLinks }: { courseLinks: NavLink[] }) {
+export function MainNavbar({ authenticated }: { authenticated: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -306,21 +197,42 @@ export function MainNavbar({ courseLinks }: { courseLinks: NavLink[] }) {
               <NavItemLink link={freePlaylistsLink} className={linkStyles} showBadge={false} />
             </li>
             <li>
-              <ProgrammesDropdown id="programmes-desktop" courseLinks={courseLinks} floating />
+              <NavItemLink link={allCoursesLink} className={linkStyles} showBadge={false} />
             </li>
             <li>
               <NavItemLink link={youtubeLink} className={linkStyles} showBadge={false} />
             </li>
-            <li>
-              <NavItemLink link={joinLink} className={linkStyles} showBadge={false} />
-            </li>
-            <li className="ml-2">
-              <NavItemLink
-                link={enrollLink}
-                className={buttonStyles({ variant: "accent" })}
-                showBadge={false}
-              />
-            </li>
+            {authenticated ? (
+              <>
+                <li>
+                  <NavItemLink link={dashboardLink} className={linkStyles} showBadge={false} />
+                </li>
+                <li className="ml-2">
+                  <NavItemLink
+                    link={profileLink}
+                    className={buttonStyles({ variant: "accent" })}
+                    showBadge={false}
+                  />
+                </li>
+              </>
+            ) : (
+              <>
+                <li>
+                  <NavItemLink
+                    link={signInLink}
+                    className={buttonStyles({ variant: "secondary" })}
+                    showBadge={false}
+                  />
+                </li>
+                <li className="ml-2">
+                  <NavItemLink
+                    link={registerLink}
+                    className={buttonStyles({ variant: "accent" })}
+                    showBadge={false}
+                  />
+                </li>
+              </>
+            )}
           </ul>
         </nav>
       </Container>
@@ -351,28 +263,45 @@ export function MainNavbar({ courseLinks }: { courseLinks: NavLink[] }) {
                 <NavItemLink link={freePlaylistsLink} className={rowStyles} onSelect={closeMenu} />
               </li>
               <li>
-                {/* key resets the list to closed each time the menu closes. */}
-                <ProgrammesDropdown
-                  key={String(menuOpen)}
-                  id="programmes-mobile"
-                  courseLinks={courseLinks}
-                  onSelect={closeMenu}
-                />
+                <NavItemLink link={allCoursesLink} className={rowStyles} onSelect={closeMenu} />
               </li>
               <li>
                 <NavItemLink link={youtubeLink} className={rowStyles} onSelect={closeMenu} />
               </li>
-              <li>
-                <NavItemLink link={joinLink} className={rowStyles} onSelect={closeMenu} />
-              </li>
-              <li className="pt-2">
-                <NavItemLink
-                  link={enrollLink}
-                  className={buttonStyles({ variant: "accent", fullWidth: true })}
-                  onSelect={closeMenu}
-                  showBadge={false}
-                />
-              </li>
+              {authenticated ? (
+                <>
+                  <li>
+                    <NavItemLink link={dashboardLink} className={rowStyles} onSelect={closeMenu} />
+                  </li>
+                  <li className="pt-2">
+                    <NavItemLink
+                      link={profileLink}
+                      className={buttonStyles({ variant: "accent", fullWidth: true })}
+                      onSelect={closeMenu}
+                      showBadge={false}
+                    />
+                  </li>
+                </>
+              ) : (
+                <>
+                  <li>
+                    <NavItemLink
+                      link={signInLink}
+                      className={buttonStyles({ variant: "secondary", fullWidth: true })}
+                      onSelect={closeMenu}
+                      showBadge={false}
+                    />
+                  </li>
+                  <li className="pt-2">
+                    <NavItemLink
+                      link={registerLink}
+                      className={buttonStyles({ variant: "accent", fullWidth: true })}
+                      onSelect={closeMenu}
+                      showBadge={false}
+                    />
+                  </li>
+                </>
+              )}
             </ul>
           </nav>
 

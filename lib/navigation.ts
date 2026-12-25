@@ -19,22 +19,34 @@ export const youtubeLink: NavLink = {
   href: youtubeChannelUrl,
 };
 
-export const joinLink: NavLink = {
-  id: "join",
-  label: "Join",
+export const signInLink: NavLink = {
+  id: "sign-in",
+  label: "Sign In",
+  href: "/login",
+};
+
+export const registerLink: NavLink = {
+  id: "register",
+  label: "Register",
+  href: "/register",
+};
+
+export const dashboardLink: NavLink = {
+  id: "dashboard",
+  label: "Dashboard",
+  href: "/dashboard",
+};
+
+export const profileLink: NavLink = {
+  id: "profile",
+  label: "My Profile",
   href: "/account",
 };
 
-export const enrollLink: NavLink = {
-  id: "enroll",
-  label: "Enroll Now",
-  href: "/enroll",
-};
-
-/** First entry of the "Our Courses" list. Published courses are added after it. */
+/** Direct link to the courses page. */
 export const allCoursesLink: NavLink = {
   id: "all-courses",
-  label: "All Courses",
+  label: "Our Courses",
   href: "/courses",
 };
 
@@ -54,7 +66,6 @@ export const footerLinks: { label: string; href: string }[] = [
   { label: "About", href: "/about" },
   { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
-  { label: "Enroll Now", href: "/enroll" },
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms of Use", href: "/terms" },
 ];

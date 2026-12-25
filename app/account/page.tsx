@@ -1,58 +1,83 @@
 import type { Metadata } from "next";
-import { Badge } from "@/components/ui/badge";
-import { ButtonLink } from "@/components/ui/button";
+import { Suspense } from "react";
+import { redirect } from "next/navigation";
+import { SignOutButton } from "@/components/auth/sign-out-button";
+import { ActionForm, SubmitButton } from "@/components/dashboard/courses/action-form";
 import { Card } from "@/components/ui/card";
-import { Icon, type IconName } from "@/components/ui/icons";
+import { Input } from "@/components/ui/input";
 import { PageHero, Section } from "@/components/ui/section";
+import { getCurrentUser } from "@/lib/auth/session";
+import { updateProfile } from "@/lib/lms/actions";
+import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
-  title: "Your account",
-  description: "Sign in or create your Education Bangladesh student account.",
+  title: "My Profile",
+  description: "View and update your Education Bangladesh profile.",
 };
 
-const planned: { title: string; text: string; icon: IconName }[] = [
-  { title: "My courses", text: "See every course you joined in one place.", icon: "book" },
-  { title: "Class schedule", text: "Know your next class at a glance.", icon: "clock" },
-  { title: "Progress", text: "Track practice and revision as you go.", icon: "target" },
-  { title: "Payment history", text: "Keep a record of your course payments.", icon: "tag" },
-];
+const fields = [
+  ["full_name", "Full name"],
+  ["contact_number", "Contact number"],
+  ["school", "School"],
+  ["college", "College"],
+  ["hometown", "Hometown"],
+] as const;
+
+async function Profile() {
+  const user = await getCurrentUser();
+  if (!user) redirect("/login");
+
+  const supabase = await createClient();
+  const { data: profile, error } = await supabase
+    .from("profiles")
+    .select("full_name, contact_number, school, college, hometown")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (error) throw new Error("Could not load your profile.");
+
+  return (
+    <Card className="space-y-5">
+      <ActionForm action={updateProfile} className="grid gap-4 sm:grid-cols-2">
+        <label className="block sm:col-span-2">
+          <span className="text-sm font-medium">Email</span>
+          <Input type="email" value={user.email} readOnly className="mt-1 bg-periwinkle-100" />
+        </label>
+        {fields.map(([name, label]) => (
+          <label key={name} className="block">
+            <span className="text-sm font-medium">{label}</span>
+            <Input
+              name={name}
+              maxLength={150}
+              defaultValue={profile?.[name] ?? ""}
+              className="mt-1"
+            />
+          </label>
+        ))}
+        <div className="sm:col-span-2">
+          <SubmitButton variant="accent">Save profile</SubmitButton>
+        </div>
+      </ActionForm>
+      <div className="border-t border-line pt-5">
+        <SignOutButton />
+      </div>
+    </Card>
+  );
+}
 
 export default function AccountPage() {
   return (
     <>
       <PageHero
         eyebrow="Student account"
-        title="Your student account"
-        description="Sign in, or create a free student account. More account features are on the way."
-        breadcrumb={[{ label: "Your account" }]}
-      >
-        <ButtonLink href="/register" variant="accent" size="lg">
-          Create account
-        </ButtonLink>
-        <ButtonLink href="/login" variant="secondary" size="lg">
-          Sign in
-        </ButtonLink>
-      </PageHero>
+        title="My Profile"
+        description="View and update the personal information connected to your account."
+        breadcrumb={[{ label: "My Profile" }]}
+      />
       <Section>
-        <h2 className="mb-6">What you will get</h2>
-        <ul className="grid gap-5 sm:grid-cols-2">
-          {planned.map((item) => (
-            <li key={item.title} className="min-w-0">
-              <Card className="flex h-full items-start gap-4">
-                <span className="grid size-11 shrink-0 place-items-center rounded-control bg-periwinkle-100 text-navy-800">
-                  <Icon name={item.icon} />
-                </span>
-                <div>
-                  <h3 className="flex flex-wrap items-center gap-2">
-                    {item.title}
-                    <Badge tone="accent">Soon</Badge>
-                  </h3>
-                  <p className="mt-1 text-muted">{item.text}</p>
-                </div>
-              </Card>
-            </li>
-          ))}
-        </ul>
+        <Suspense fallback={<Card>Loading profile…</Card>}>
+          <Profile />
+        </Suspense>
       </Section>
     </>
   );

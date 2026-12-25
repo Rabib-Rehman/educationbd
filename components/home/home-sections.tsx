@@ -12,7 +12,7 @@ import { faqs, playlists, whyUs } from "@/lib/data/content";
 import { getPublishedCourses } from "@/lib/courses/public";
 import { categories } from "@/lib/data/courses";
 import { teachers } from "@/lib/data/teachers";
-import { contact, whatsappHref, youtubeChannelUrl } from "@/lib/site";
+import { youtubeChannelUrl } from "@/lib/site";
 
 export async function Hero() {
   const courses = (await getPublishedCourses()) ?? [];
@@ -95,7 +95,6 @@ export async function Hero() {
     </section>
   );
 }
-
 export async function Programs() {
   const courses = (await getPublishedCourses()) ?? [];
 
@@ -106,7 +105,7 @@ export async function Programs() {
         title="Choose the program that fits your stage"
         description="From HSC foundations to last-month revision, every learner has a clear next step."
       />
-      <ul className="grid gap-5 md:grid-cols-3">
+      <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
         {categories.map((category) => {
           const count = courses.filter((course) => course.category === category.id).length;
           return (
@@ -261,39 +260,6 @@ export function FaqSection() {
               <p className="px-5 pb-5 text-muted">{item.a}</p>
             </details>
           ))}
-        </div>
-      </div>
-    </Section>
-  );
-}
-
-export function FinalCta() {
-  return (
-    <Section>
-      <div className="relative isolate overflow-hidden rounded-card bg-navy-900 px-6 py-12 text-center text-white shadow-raised sm:px-12 md:py-16">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_85%_0%,rgba(159,165,213,0.4),transparent_40%),radial-gradient(circle_at_0%_100%,rgba(231,97,70,0.3),transparent_40%)]"
-        />
-        <h2 className="mx-auto max-w-2xl text-white">
-          Ready to begin your admission journey?
-        </h2>
-        <p className="mx-auto mt-4 max-w-xl text-lg text-periwinkle-200">
-          Send an enrollment request in two minutes, or talk to our team first.
-        </p>
-        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <ButtonLink href="/enroll" variant="accent" size="lg">
-            Enroll now
-          </ButtonLink>
-          <a
-            href={whatsappHref(contact.whatsapp, "Hello Education Bangladesh, I have a question.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={buttonStyles({ variant: "secondary", size: "lg" })}
-          >
-            Chat on WhatsApp
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
         </div>
       </div>
     </Section>

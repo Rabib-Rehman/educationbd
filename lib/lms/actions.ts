@@ -2,7 +2,7 @@
 
 import { refresh } from "next/cache";
 import type { ActionState } from "@/app/dashboard/owner/courses/actions";
-import { requireRole } from "@/lib/auth/session";
+import { getCurrentUser, requireRole } from "@/lib/auth/session";
 import { normalizePhone } from "@/lib/auth/validation";
 import { formText, isUuid } from "@/lib/courses/validation";
 import { createClient } from "@/lib/supabase/server";
@@ -32,7 +32,8 @@ function done(error: { code?: string; message: string } | null, ok: string): Act
 }
 
 export async function updateProfile(_: ActionState, form: FormData): Promise<ActionState> {
-  const user = await requireRole("student");
+  const user = await getCurrentUser();
+  if (!user) return { error: "Please sign in again." };
   const [full_name, school, college, hometown, phone] = ["full_name", "school", "college", "hometown", "contact_number"].map(
     (name) => formText(form, name),
   );

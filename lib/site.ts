@@ -16,7 +16,7 @@ export const siteConfig = {
 
 export const contact = {
   phone: "+880 1571 727367",
-  whatsapp: "+880 1404 822001",
+  whatsapp: "01410822001",
   email: "rabib46rehman@gmail.com",
   addressLines: ["Malo Para, Mohila College Road", "Rajshahi"],
   hours: "Saturday - Thursday: 10:00 AM - 8:00 PM",
@@ -32,7 +32,13 @@ export function telHref(phone: string): string {
 
 /** Opens WhatsApp with an optional ready-made message. */
 export function whatsappHref(phone: string, text?: string): string {
-  const base = `https://wa.me/${phone.replace(/\D/g, "")}`;
+  const digits = phone.replace(/\D/g, "");
+  const internationalDigits = digits.startsWith("880")
+    ? digits
+    : digits.startsWith("0")
+      ? `880${digits.slice(1)}`
+      : digits;
+  const base = `https://wa.me/${internationalDigits}`;
   return text ? `${base}?text=${encodeURIComponent(text)}` : base;
 }
 

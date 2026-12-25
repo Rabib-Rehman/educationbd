@@ -5,8 +5,8 @@ import "./globals.css";
 import { MainNavbar } from "@/components/layout/main-navbar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { fontBangla, fontEnglish } from "@/lib/fonts";
-import { getPublishedCourses } from "@/lib/courses/public";
 import { siteConfig } from "@/lib/site";
+import { getCurrentUser } from "@/lib/auth/session";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -38,13 +38,8 @@ export const viewport: Viewport = {
 };
 
 async function NavbarWithCourses() {
-  const courseLinks = ((await getPublishedCourses()) ?? []).map((course) => ({
-    id: course.slug,
-    label: course.title,
-    href: `/courses/${course.slug}`,
-  }));
-
-  return <MainNavbar courseLinks={courseLinks} />;
+  const user = await getCurrentUser();
+  return <MainNavbar authenticated={Boolean(user)} />;
 }
 
 export default function RootLayout({

@@ -6,7 +6,7 @@ import { formatPrice } from "@/lib/utils";
  * dashboard.
  */
 
-export type CourseCategory = "admission" | "hsc" | "crash";
+export type CourseCategory = "admission" | "hsc" | "ssc" | "crash";
 
 export const categories: {
   id: CourseCategory;
@@ -22,6 +22,11 @@ export const categories: {
     id: "hsc",
     label: "HSC Support",
     description: "Strengthen the HSC base before admission season.",
+  },
+  {
+    id: "ssc",
+    label: "SSC Course",
+    description: "Build a strong foundation for your SSC examinations with focused subject courses.",
   },
   {
     id: "crash",
